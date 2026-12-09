@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>National Water Data Atlas · CA Open Water Data Atlas</title>
-<meta name="claude:search" content="A national atlas of open water data in the United States, built on the Internet of Water principles. It has a clickable tile map of states by water data law, hub projects and regional data exchange, a California case study of CDFA-led farm water quality reporting into Water Board databases, a success-metrics scorecard, and a cost-benefit section by stakeholder with a calculator. It reads like a survey map with a legend panel, set in sea blue and map-land tones.">
+<meta name="claude:search" content="A national atlas of open water data in the United States, built on the nine Internet of Water principles. It has a clickable tile map of states by water data law, hub projects and regional data exchange, a California case study of CDFA-led farm water quality reporting into Water Board databases, a success-metrics scorecard, and a cost-benefit section by stakeholder with a calculator. It reads like a survey map with a legend panel, set in sea blue and map-land tones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -111,6 +111,9 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 .stn.hub{border-color:var(--t2);border-width:3px}
 .stn.new{border:3px dashed var(--mag)}
 .tl td:first-child{white-space:nowrap;font-weight:800}
+.defs dt{font-weight:800;margin-top:10px}
+.defs dd{margin:2px 0 0;font-size:15px}
+details.pr summary{font-size:19px;font-weight:800}
 .src li{font-size:14px;margin-bottom:6px;overflow-wrap:anywhere}
 footer{background:var(--ink);color:var(--bg);font-size:14px}
 @media(max-width:860px){.head,.split,.calc{grid-template-columns:minmax(0,1fr)}.plate{grid-template-columns:minmax(0,1fr)}.legend{border-left:0;border-top:1.5px solid var(--ink)}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -154,9 +157,16 @@ footer{background:var(--ink);color:var(--bg);font-size:14px}
 </div></section>
 
 <section class="band" id="principles"><div class="wrap">
-  <h2>Six principles hold the system together, and each one can be measured</h2>
-  <p>The Internet of Water principles came out of the 2017 Aspen Institute dialogue and were revised in 2021. Congress wrote them into the federal water data-sharing pilot (42 U.S.C. §10361) and reaffirmed them in the WATER Data Improvement Act of December 2024. Below they are summarized, with the measure this atlas uses for each one. For tribal data we add the CARE principles, because FAIR access alone does not protect tribal authority over tribal data.</p>
+  <h2>Nine principles are the foundation, and each one gets a measure</h2>
+  <p>The Internet of Water principles began in the 2017 Aspen Institute dialogue and were revised in 2021 with the Nicholas Institute's advisory board. Congress made them the guide for the federal water data-sharing pilot (42 U.S.C. §10361) and reaffirmed that in the WATER Data Improvement Act of December 2024. Each principle is quoted in full below, followed by the measure this atlas uses to track it.</p>
   <div class="cols" id="pr" style="margin-top:18px"></div>
+  <div class="split" style="margin-top:26px">
+    <div class="pr"><h3>For tribal data, add CARE</h3><p>Principle 3 counts tribal and Indigenous populations among overburdened communities, principle 7 keeps control with data producers, and principle 5 allows tiered access. The CARE principles (Collective benefit, Authority to control, Responsibility, Ethics) carry that further for data held by Tribal Nations. This atlas uses them alongside the nine; they are not part of the Internet of Water text.</p></div>
+    <details class="pr"><summary>Definitions from the principles</summary>
+      <dl class="defs" id="defs"></dl>
+      <p class="note">FAIR follows Wilkinson et al., The FAIR Guiding Principles, Scientific Data 3, 160018 (2016). "Overburdened community" follows EPA's EJ 2020 glossary.</p>
+    </details>
+  </div>
 </div></section>
 
 <section class="band sea2" id="network"><div class="wrap split">
@@ -188,7 +198,7 @@ footer{background:var(--ink);color:var(--bg);font-size:14px}
         <div class="stn new"><b>Proposed: Ag Water Quality Progress Dashboards</b><span>Anonymized, aggregated, with inter-agency nitrogen data, piloted on the Water Boards platform</span></div>
         <div class="stn"><b>CDFA, Regional Boards, public, decision makers</b><span>See progress without new reports from growers</span></div>
       </div>
-      <p class="note" style="margin-top:10px">Field-level grower records stay restricted. Today they are released only through Public Records Act requests. This is the tiered-access principle in practice.</p>
+      <p class="note" style="margin-top:10px">Field-level grower records stay restricted. Today they are released only through Public Records Act requests. This is principle 5, tiered access, in practice.</p>
     </div>
   </div>
   <h3 style="margin:26px 0 8px">How it got here</h3>
@@ -197,7 +207,7 @@ footer{background:var(--ink);color:var(--bg);font-size:14px}
     <tbody id="agtl"></tbody>
   </table></div>
   <div class="cols" style="margin-top:22px">
-    <div class="pr"><h3>Principles it advances</h3><p>Shared standards across GeoTracker, CEDEN and CIWQS; tiered access, with aggregates public and fields restricted; federation, with CDFA building on the Water Boards' systems rather than a new silo.</p></div>
+    <div class="pr"><h3>Principles it advances</h3><p>Principle 6, shared standards across GeoTracker, CEDEN and CIWQS. Principle 5, tiered access, with aggregates public and fields restricted. Principles 7 and 9, data stay with the Water Boards as producer and CDFA builds on their systems rather than a new silo.</p></div>
     <div class="pr"><h3>Open questions</h3><p>Who funds and runs the pilot; how anonymization holds up in small watersheds; whether small farms that already use several portals see their reporting cut; and whether CDFA program data flow back to the Water Boards.</p></div>
     <div class="pr"><h3>Why it matters nationally</h3><p>Farm nutrient reporting is a gap in almost every state's water data. A working report-once model between an agriculture agency and a water regulator would be a template for other states and for Internet of Water hubs.</p></div>
   </div>
@@ -208,7 +218,7 @@ footer{background:var(--ink);color:var(--bg);font-size:14px}
   <h2>Success means more states connected, more sites findable, and tribal data shared on tribal terms</h2>
   <p>Each row gives a baseline from a public source and a 2030 target. The targets are this atlas's proposal, set to match the coalition's goal of an Internet of Water by 2030. Two baselines don't exist yet, so measuring them is the first task.</p>
   <div class="scroll"><table class="stack">
-    <thead><tr><th>Measure</th><th>Principle</th><th>Baseline</th><th>Proposed 2030 target</th><th>Source</th></tr></thead>
+    <thead><tr><th>Measure</th><th>Principle no.</th><th>Baseline</th><th>Proposed 2030 target</th><th>Source</th></tr></thead>
     <tbody id="met"></tbody>
   </table></div>
 </div></section>
@@ -331,13 +341,31 @@ AG.sort((a,b)=>({'2013':1,'2018':2,'Nov 2022':3,'2023':4,'May 2024':5,'Aug 2025'
 $('#agtl').innerHTML=AG.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="note">${r[2]}</td></tr>`).join('');
 
 const P=[
- ['Water data are essential infrastructure','Data are needed to plan, manage and steward water so it is efficient, equitable, sustainable and resilient.','Measure: public dollars for monitoring and data, by level of government'],
- ['Open and FAIR by default','Data produced for the public good should be findable, accessible, interoperable and reusable, for the public or for authorized users.','Measure: share of sites with persistent IDs in Geoconnex'],
- ['Producers own quality','Those who collect data are responsible for sharing data of known quality, with the metadata needed to use it.','Measure: share of datasets with published metadata and quality codes'],
- ['Shared standards','Producers adopt common data, metadata and exchange standards so data can be combined without hand work.','Measure: records reachable through standard services such as WQX and OGC APIs'],
- ['A federated network of hubs','Local, regional and national hubs connect through a backbone, rather than one central database holding everything.','Measure: number of state, tribal and regional hubs linked to the backbone'],
- ['Tiered access, plus CARE for tribal data','Security and privacy concerns are met through tiered access. Tribal data follow Collective benefit, Authority to control, Responsibility and Ethics.','Measure: tribal data agreements written on tribal terms']];
-$('#pr').innerHTML=P.map(p=>`<div class="pr"><h3>${p[0]}</h3><p>${p[1]}</p><p class="m">${p[2]}</p></div>`).join('');
+ ['Water data are essential for efficient, equitable, sustainable, and resilient water planning, management, and stewardship.','Public spending on water monitoring and data, by level of government; share of Federal Priority Streamgages operating'],
+ ['Modern data infrastructure increases the usefulness of water data and enables its broadest possible application.','Share of public water data reachable through APIs and persistent identifiers; time to answer a cross-agency question'],
+ ['Data equity is necessary for water equity; modern data infrastructure should be implemented and governed so that data are usable by and for overburdened communities.','Monitoring coverage and data tools in overburdened and tribal communities; tribal data agreements written on tribal terms'],
+ ['All water data produced for the public good should, by default, be findable, accessible, interoperable, and reusable (FAIR) for public use or authorized users.','Share of monitoring sites with Geoconnex identifiers, tied to a common hydrography'],
+ ['Security and privacy risks associated with sharing data can be mitigated using mechanisms for tiered access for authorized users.','Sensitive datasets shared through tiered access rather than withheld or released only by records request'],
+ ['Commonly accepted data, metadata, and exchange standards should be adopted by water data producers to promote interoperability, efficiency, sharing, equity, and secondary uses of data.','Records reachable through standard services such as WQX and OGC APIs; reports submitted once and reused across agencies'],
+ ['Control and responsibility over data are best maintained by data producers.','Share of hub data served live from producers\' own systems rather than copied'],
+ ['Data producers are responsible for sharing data of known quality and documenting essential metadata; data users are responsible for determining whether data are appropriate for specific purposes and uses.','Share of published datasets with complete metadata and quality codes'],
+ ['Federated, distributed systems of interoperable public water data generally provide scalability and flexibility to meet the diverse needs of data producers and users.','State, tribal and regional hubs linked to the network; states with water data laws or policies']];
+$('#pr').innerHTML=P.map((p,i)=>`<div class="pr"><h3>Principle ${i+1}</h3><p>${p[0]}</p><p class="m">Measure: ${p[1]}</p></div>`).join('');
+const DEF=[
+ ['Accessible','Full data sets are available to the public or authorized users for download in machine-readable, non-proprietary formats.'],
+ ['Authorized users','The group of users that are allowed to access a given dataset. The default group of authorized users for public water data is the general public. In certain cases, such as datasets that include personally identifiable information or that represent serious security risks, this group may be limited by data producers to users with specific data use agreements or security clearances.'],
+ ['Data hubs','Structured sources of standardized water data aggregated by theme or geography.'],
+ ['Data producers','Entities that collect data for a specific purpose and have authority over what and how data are produced, including organizations that manage citizen science and crowd-sourced data (e.g., a wastewater treatment plant that produces data about surface water conditions, a state agency that holds water rights data, a non-governmental organization (NGO) that collects water data samples, a private company that takes meter readings).'],
+ ['Data standards','Guidelines regarding how data about a particular topic is (1) structured, defining what data elements should be present; (2) populated, defining the kind and quality of information represented; (3) encoded in machine-readable formats; and (4) made interoperable for data exchange.'],
+ ['Data users','Primary and secondary entities that use water data to create information and value. Primary users are the producers who use the data they collect to meet a specific mission (e.g., a state environmental quality agency that regulates discharges of pollutants, a reservoir operator that regulates the flow of water through a dam). Secondary users create value by combining multiple types of data, typically from multiple organizations (e.g., a conservation organization building stream restoration maps from data held by a utility, state, and reservoir operator; a private company assessing, modeling, and visualizing the environmental impacts of real estate development).'],
+ ['Findable','Data and metadata published on the web in compliance with data-on-the-web best practices, ideally tied to a common hydrography.'],
+ ['Interoperable','Data bulk download formats and application programming interfaces (APIs) that follow community standard patterns; metadata are included with data and of sufficient quality for users to make judgments as to what purposes the data is fit for use; and data content references including publicly available definitions, controlled vocabularies, and data standards appropriate to the data’s subject matter.'],
+ ['Metadata','Metadata is information about data that assists potential data users in the discovery, access, and use of the data. It can describe the identity, subject matter, and producer of the data to aid in data discovery. It can describe the location, license, and point of contact for the data to assist in data administration and access. It can describe the structure, format, and any applicable data standards to assist in the use and manipulation of the data.'],
+ ['Modern data infrastructure','An integrated system of 21st-century information technologies, which includes common standards, formats, and tools designed to make water data easy to find, access, and share online. This system is connected by a network of people and organizations serving as water data producers, users, and hubs.'],
+ ['Overburdened community','Minority, low-income, tribal, or indigenous populations or geographic locations in the United States that potentially experience disproportionate environmental harms and risks. This disproportionality can be as a result of greater vulnerability to environmental hazards, lack of opportunity for public participation, or other factors. Increased vulnerability may be attributable to an accumulation of negative or lack of positive environmental, health, economic, or social conditions within these populations or places. The term describes situations where multiple factors, including both environmental and socio-economic stressors, may act cumulatively to affect health and the environment and contribute to persistent environmental health disparities.'],
+ ['Water data produced for the public good','Refers to water data collected for any public mission or purpose, including for regulatory compliance, either made available to the public or limited to authorized users.'],
+ ['Reusable','Data that is published and identified with version records and made available to the public or authorized users so that workflows can be reproduced.']];
+$('#defs').innerHTML=DEF.map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('');
 
 const N=[
  ['Duke University, Nicholas Institute','Original Internet of Water project; coalition co-lead; wrote the principles and the value-of-data review','v','Co-lead'],
@@ -352,17 +380,17 @@ const N=[
 $('#net').innerHTML=N.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="tag ${r[2]}">${r[3]}</span></td></tr>`).join('');
 
 const M=[
- ['States with a statewide water data law or policy','Network','3 (CA 2016, NM 2019, OR)','15','River Network; NM Legislature'],
- ['States with hubs linked to the IoW network','Network','4 with projects (2022)','25','IoW Coalition'],
- ['Monitoring sites with persistent IDs (Geoconnex)','FAIR','Hundreds of thousands (2025)','All federal and state sites','IoW Geoconnex Explorer'],
- ['Water quality records in one standard portal','Standards','430M+ from 400+ orgs, 2.7M+ sites','Tribal and community share reported','EPA; USGS'],
- ['Federal Priority Streamgages operating','Infrastructure','3,470 of 4,760 (73%, FY2020)','100%','CRS R45695'],
- ['Federal share of USGS cooperative match','Infrastructure','Under 30% (up to 50% allowed)','50%','USGS streamgage coalition letters'],
- ['Federal data-sharing pilot funding','Infrastructure','$15M/yr authorized, FY22 to FY26','Reauthorized and appropriated','42 U.S.C. §10361'],
- ['Western cross-state rights data service','Network','WaDE archived, no successor','Maintained successor for 18 states','WSWC'],
- ['California farm water quality data reported once and shared across agencies','Standards','Fragmented across GeoTracker, CIWQS, CEDEN and CDFA programs','Progress Dashboards live statewide; no duplicate reports','CDFA Regulatory Alignment Study (2026)'],
- ['Tribal data agreements under CARE','CARE','No national count','Baseline by 2027, then grow','Proposed'],
- ['Time to answer a cross-agency water question','All','No national count','Halve it from the 2027 baseline','Proposed']];
+ ['States with a statewide water data law or policy','9','3 (CA 2016, NM 2019, OR)','15','River Network; NM Legislature'],
+ ['States with hubs linked to the IoW network','9','4 with projects (2022)','25','IoW Coalition'],
+ ['Monitoring sites with persistent IDs (Geoconnex)','4','Hundreds of thousands (2025)','All federal and state sites','IoW Geoconnex Explorer'],
+ ['Water quality records in one standard portal','6','430M+ from 400+ orgs, 2.7M+ sites','Tribal and community share reported','EPA; USGS'],
+ ['Federal Priority Streamgages operating','1','3,470 of 4,760 (73%, FY2020)','100%','CRS R45695'],
+ ['Federal share of USGS cooperative match','1','Under 30% (up to 50% allowed)','50%','USGS streamgage coalition letters'],
+ ['Federal data-sharing pilot funding','2','$15M/yr authorized, FY22 to FY26','Reauthorized and appropriated','42 U.S.C. §10361'],
+ ['Western cross-state rights data service','9','WaDE archived, no successor','Maintained successor for 18 states','WSWC'],
+ ['California farm water quality data reported once and shared across agencies','5, 6','Fragmented across GeoTracker, CIWQS, CEDEN and CDFA programs','Progress Dashboards live statewide; no duplicate reports','CDFA Regulatory Alignment Study (2026)'],
+ ['Tribal data agreements under CARE','3, CARE','No national count','Baseline by 2027, then grow','Proposed'],
+ ['Time to answer a cross-agency water question','2','No national count','Halve it from the 2027 baseline','Proposed']];
 $('#met').innerHTML=M.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="note">${r[4]}</td></tr>`).join('');
 
 const R=[[0.8,'Reservoir redesign, gages 1 of 50 inputs'],[1.4,'Flood forecasting, gage share'],[4,'Median of 21 studies'],[40,'Reservoir redesign, full credit']];
@@ -411,7 +439,7 @@ calc();
 
 const SRC=[
  ['Aspen Institute & Nicholas Institute, Internet of Water: Sharing and Integrating Water Data for Sustainability (2017)','https://www.aspeninstitute.org/publications/internet-of-water/'],
- ['Internet of Water Principles (revised 2021)','https://internetofwater.org/internet-of-water-principles/'],
+ ['Internet of Water Principles (revised 2021; text quoted in full)','https://internetofwater.org/internet-of-water-principles/'],
  ['Internet of Water Coalition announcement and governance','https://internetofwater.org/blog/the-internet-of-water-coalition'],
  ['Gardner, Doyle & Patterson, Estimating the Value of Public Water Data, Nicholas Institute WP 17-05 (2017)','https://nicholasinstitute.duke.edu/content/estimating-value-public-water-data'],
  ['IoW data story: stream gage data improves flood management (reservoir and flood ratios, gage costs)','https://internetofwater.org/blog/data-stories/stream-gage-data-improves-flood-management'],
@@ -442,6 +470,7 @@ const SRC=[
  ['Central Coast Water Board, grower reporting dashboard guide','https://www.waterboards.ca.gov/centralcoast/water_issues/programs/ilp/docs/dashboard-user-guide.pdf'],
  ['NRDC comment letter to CDFA (Nov 2025)','https://www.cdfa.ca.gov/Climate/docs/Natural_Resources_Defense_Council_Comment_Letter.pdf'],
  ['Marin County comments on the Regulatory Alignment Study (Oct 2025)','https://www.marincounty.gov/departments/executive/budget-and-priority-setting/legislative-support-and-advocacy/legislative-letters/oct-15-comments-cdfa-and-calepas-regulatory-alignment-study'],
+ ['Wilkinson et al., The FAIR Guiding Principles for scientific data management and stewardship (2016)','https://doi.org/10.1038/sdata.2016.18'],
  ['Native Nations Institute, CARE and California water data governance','https://nni.arizona.edu/news/data-governance-california-water-data-science-symposium']];
 $('#src').innerHTML=SRC.map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('');
 }
