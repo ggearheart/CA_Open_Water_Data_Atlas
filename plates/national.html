@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>National Water Data Atlas · CA Open Water Data Atlas</title>
+<meta name="claude:search" content="A national atlas of open water data in the United States, built on the Internet of Water principles. It has a clickable tile map of states by water data law, hub projects and regional data exchange, a California case study of CDFA-led farm water quality reporting into Water Board databases, a success-metrics scorecard, and a cost-benefit section by stakeholder with a calculator. It reads like a survey map with a legend panel, set in sea blue and map-land tones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a policy atlas read by agency staff, tribes, funders and legislators
+   IDEA a survey atlas plate: a map of the nation's water data, with a legend panel and plates that follow
+   PICTURE tile map of the 50 states + DC, shaded by how connected each state's water data is, layer switches beside it
+   COLOUR sea #bfe3ee ground for plates, land #fbfbf2, ink #13242e, contour brown #a8551b, route magenta #d6127e for the accent
+   TYPE Overpass 800 display + Overpass text
+   LAYOUT laptop: title across the top, map wide left with legend panel right; phone: title, map, legend, then plates stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef0);--mute:light-dark(#4b5d66,#9fb2ba);--sea:light-dark(#bfe3ee,#123544);--sea2:light-dark(#dff1f6,#0f2a36);--land:light-dark(#fbfbf2,#0d1c24);--rule:light-dark(#c9d6da,#28414d);--brown:light-dark(#a8551b,#e39a62);--mag:light-dark(#d6127e,#ff5fb0);--t0:light-dark(#eef1ea,#1a2d36);--t1:light-dark(#9fd0e0,#1f5b70);--t2:light-dark(#3f93b5,#3a8db0);--t3:light-dark(#0f4c6e,#8fd3ec);--panel:light-dark(#fff,#112631)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
+h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit;text-decoration-color:var(--brown);text-underline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.sea{background:var(--sea)}
+.sea2{background:var(--sea2)}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+nav .wrap{display:flex;gap:4px 22px;flex-wrap:wrap;align-items:center;padding:10px max(5vw,16px);font-size:14px;font-weight:600}
+nav a{text-decoration:none;padding:6px 0}
+nav b{font-weight:800;margin-right:auto}
+@media(max-width:900px){nav{position:static}}
+.lede{font-size:18px;color:var(--mute);margin-top:12px}
+.head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:14px 20px}
+.kpi{border-top:3px solid var(--ink);padding-top:6px}
+.kpi strong{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:800;white-space:nowrap;letter-spacing:-.02em}
+.kpi span{font-size:13px;color:var(--mute);display:block;line-height:1.35}
+.plate{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0;border:1.5px solid var(--ink);background:var(--sea)}
+.mapbox{padding:16px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.st{aspect-ratio:1;border:0;border-radius:3px;font:800 clamp(10px,1.3vw,14px) Overpass,sans-serif;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .15s}
+.st.l0{background:var(--t0)}.st.l1{background:var(--t1)}.st.l2{background:var(--t2);color:#fff}.st.l3{background:var(--t3);color:light-dark(#fff,#0d1c24)}
+.st.off{background:var(--t0);color:var(--mute)}
+.st.on{background:var(--mag);color:#fff}
+.st:focus-visible,.st.sel{outline:3px solid var(--brown);outline-offset:1px}
+.st:hover{transform:scale(1.08)}
+@media(prefers-reduced-motion:reduce){.st{transition:none}.st:hover{transform:none}}
+.legend{background:var(--land);border-left:1.5px solid var(--ink);padding:18px;display:flex;flex-direction:column;gap:14px}
+.layers{display:flex;flex-wrap:wrap;gap:6px}
+.layers button,.btn{font:600 14px Overpass,sans-serif;min-height:44px;padding:8px 12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
+.layers button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+.scale{display:flex;gap:3px;align-items:center;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.scale i{width:22px;height:14px;border-radius:2px;display:inline-block}
+.detail{border-top:1px solid var(--rule);padding-top:12px;font-size:15px}
+.detail h3{margin-bottom:6px}
+.detail ul{margin:0;padding-left:18px}
+.note{font-size:13px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px}
+.pr{border-top:1.5px solid var(--ink);padding-top:10px}
+.pr h3{margin-bottom:6px}
+.pr p{font-size:15px}
+.pr .m{font-size:14px;color:var(--brown);font-weight:600}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px;align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;border-bottom:1.5px solid var(--ink);padding:8px 10px 6px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+td.n{white-space:nowrap;font-weight:800}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.v{color:var(--t2)}.p{color:var(--brown)}.g{color:var(--mag)}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--sea2);stroke-width:4px;font-family:Overpass,sans-serif}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-bottom:16px}
+.who button{text-align:left}
+.who button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.card{background:var(--panel);border:1.5px solid var(--ink);padding:18px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 26px}
+.card h3{grid-column:1/-1;font-size:24px}
+.card h4{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:600}
+.card ul{margin:0;padding-left:18px;font-size:15px}
+.card .full{grid-column:1/-1}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:start}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+label{font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:4px}
+input,select{font:16px Overpass,sans-serif;padding:9px 10px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);color:var(--ink);min-height:44px;width:100%}
+.res{background:var(--panel);border:1.5px solid var(--ink);padding:18px}
+.big{font-size:clamp(34px,5vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.bars{display:grid;gap:8px;margin-top:14px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:16px;background:var(--sea2)}
+.bar .fl{height:100%;background:var(--t2)}
+.bar.hl .fl{background:var(--mag)}
+.bar b{text-align:right;white-space:nowrap}
+ol.steps{padding-left:22px;margin:0;display:grid;gap:10px}
+ol.steps li{max-width:70ch}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.flow{display:grid;gap:0}
+.stn{background:var(--panel);border:1.5px solid var(--ink);padding:10px 14px;position:relative;margin-bottom:22px}
+.stn:last-child{margin-bottom:0}
+.stn:not(:last-child)::after{content:"";position:absolute;left:28px;bottom:-23px;width:3px;height:21px;background:var(--brown)}
+.stn b{display:block;font-size:16px}
+.stn span{font-size:14px;color:var(--mute);display:block;line-height:1.4}
+.stn.hub{border-color:var(--t2);border-width:3px}
+.stn.new{border:3px dashed var(--mag)}
+.tl td:first-child{white-space:nowrap;font-weight:800}
+.src li{font-size:14px;margin-bottom:6px;overflow-wrap:anywhere}
+footer{background:var(--ink);color:var(--bg);font-size:14px}
+@media(max-width:860px){.head,.split,.calc{grid-template-columns:minmax(0,1fr)}.plate{grid-template-columns:minmax(0,1fr)}.legend{border-left:0;border-top:1.5px solid var(--ink)}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cols,.card,.form{grid-template-columns:minmax(0,1fr)}.grid{gap:2px}.mapbox{padding:8px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);text-align:left;color:var(--mute);font-weight:600;flex:none;max-width:45%}.bar{grid-template-columns:7em minmax(0,1fr) 5.5em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="wrap"><a href="../index.html">CA atlas</a><b>National Water Data Atlas</b><a href="#map">Map</a><a href="#principles">Principles</a><a href="#network">Network</a><a href="#ag">California farm data</a><a href="#metrics">Metrics</a><a href="#costs">Costs &amp; benefits</a><a href="#next">Next steps</a><a href="#sources">Sources</a></div></nav>
+
+<section class="band sea2" id="map"><div class="wrap">
+  <div class="head">
+    <div>
+      <h1>The nation already collects the water data it needs. Most of it still doesn't connect.</h1>
+      <p class="lede">An atlas of open water data in the United States, built on the Internet of Water principles. It shows where states, tribes and coalition partners stand, how to measure progress, and who gains what from modernizing.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><strong>4 : 1</strong><span>median benefit-cost ratio of public water data across 21 studies</span></div>
+      <div class="kpi"><strong>430M+</strong><span>water quality records in one federal portal, from 400+ organizations</span></div>
+      <div class="kpi"><strong>3 states</strong><span>with a statewide water data law or policy (CA, NM, OR)</span></div>
+      <div class="kpi"><strong>$15M/yr</strong><span>federal data-sharing pilot authorized for FY22 to FY26, now lapsed</span></div>
+    </div>
+  </div>
+  <div class="plate">
+    <div class="mapbox"><div class="grid" id="grid" role="group" aria-label="Tile map of US states"></div></div>
+    <aside class="legend">
+      <div>
+        <h3 style="margin-bottom:8px">Map layer</h3>
+        <div class="layers" id="layers">
+          <button data-k="all" aria-pressed="true">Connection score</button>
+          <button data-k="law" aria-pressed="false">Water data law</button>
+          <button data-k="iow" aria-pressed="false">IoW hub project</button>
+          <button data-k="wade" aria-pressed="false">Western rights exchange</button>
+        </div>
+      </div>
+      <div class="scale" id="scale"></div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+      <p class="note">Tiles show public records found for this atlas, not a full survey of all 50 states. Many states share data well without a specific law. Pick a state to read its entry.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band" id="principles"><div class="wrap">
+  <h2>Six principles hold the system together, and each one can be measured</h2>
+  <p>The Internet of Water principles came out of the 2017 Aspen Institute dialogue and were revised in 2021. Congress wrote them into the federal water data-sharing pilot (42 U.S.C. §10361) and reaffirmed them in the WATER Data Improvement Act of December 2024. Below they are summarized, with the measure this atlas uses for each one. For tribal data we add the CARE principles, because FAIR access alone does not protect tribal authority over tribal data.</p>
+  <div class="cols" id="pr" style="margin-top:18px"></div>
+</div></section>
+
+<section class="band sea2" id="network"><div class="wrap split">
+  <div>
+    <h2>The coalition is a federation of hubs, not one central database</h2>
+    <p>The Aspen report called for a federated system of local, regional and national data hubs, with a national backbone organization behind them. Since 2022 the Internet of Water Coalition has been that backbone. It is co-led by five nonprofits, with a steering committee that adds two seats from the wider water sector.</p>
+    <p>Data stay with the agencies that produce them. Shared identifiers (Geoconnex) and common standards let a user find a gage, a well and a permit on the same reach of river.</p>
+    <p class="note">This roster lists only partners named in public sources found for this atlas. Check the coalition's current list before citing it.</p>
+  </div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Partner</th><th>Role in the network</th><th>Status</th></tr></thead>
+    <tbody id="net"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band sea" id="ag"><div class="wrap">
+  <h2>California case: CDFA is pushing farm water quality reporting toward "report once" in the Water Boards' systems</h2>
+  <div class="split">
+    <div>
+      <p>California's Irrigated Lands Regulatory Program (ILRP) covers more than 29,000 farm operations on over six million acres. Growers report nitrogen applied and removed, irrigation and nutrient plans, and enrollment data, mostly through third-party coalitions into the Water Boards' GeoTracker system. Monitoring results sit in CEDEN and permits in CIWQS. Food safety and other programs collect overlapping data on their own.</p>
+      <p>In 2022 CDFA hired Crowe LLP to lead a Regulatory Alignment Study with CalEPA and the State Water Board. It covers the Produce Safety Program, the ILRP, confined animal permits and the statewide Winery Order. The study found fragmented reporting, uneven water quality reporting and no standard data format across GeoTracker, CIWQS and CEDEN. The final 18 recommendations came out on June 4, 2026. They keep food safety and water quality standards as they are and change how data are collected and shared.</p>
+      <p>The central data recommendation is a set of <b>Agricultural Water Quality Progress Dashboards</b>. These would be an interactive platform of anonymized, aggregated data, piloted on the Water Boards' central data system (GeoTracker or new cloud infrastructure), with nitrogen data from more than one agency.</p>
+    </div>
+    <div>
+      <div class="flow" aria-label="Proposed data flow">
+        <div class="stn"><b>Growers</b><span>Field-level nitrogen applied and removed, INMP, enrollment</span></div>
+        <div class="stn"><b>Coalitions</b><span>Third-party groups aggregate and submit for members</span></div>
+        <div class="stn hub"><b>Water Boards systems</b><span>GeoTracker (ILRP reports) &middot; CEDEN (monitoring) &middot; CIWQS (permits)</span></div>
+        <div class="stn new"><b>Proposed: Ag Water Quality Progress Dashboards</b><span>Anonymized, aggregated, with inter-agency nitrogen data, piloted on the Water Boards platform</span></div>
+        <div class="stn"><b>CDFA, Regional Boards, public, decision makers</b><span>See progress without new reports from growers</span></div>
+      </div>
+      <p class="note" style="margin-top:10px">Field-level grower records stay restricted. Today they are released only through Public Records Act requests. This is the tiered-access principle in practice.</p>
+    </div>
+  </div>
+  <h3 style="margin:26px 0 8px">How it got here</h3>
+  <div class="scroll"><table class="stack tl">
+    <thead><tr><th>When</th><th>Step</th><th>Lead</th></tr></thead>
+    <tbody id="agtl"></tbody>
+  </table></div>
+  <div class="cols" style="margin-top:22px">
+    <div class="pr"><h3>Principles it advances</h3><p>Shared standards across GeoTracker, CEDEN and CIWQS; tiered access, with aggregates public and fields restricted; federation, with CDFA building on the Water Boards' systems rather than a new silo.</p></div>
+    <div class="pr"><h3>Open questions</h3><p>Who funds and runs the pilot; how anonymization holds up in small watersheds; whether small farms that already use several portals see their reporting cut; and whether CDFA program data flow back to the Water Boards.</p></div>
+    <div class="pr"><h3>Why it matters nationally</h3><p>Farm nutrient reporting is a gap in almost every state's water data. A working report-once model between an agriculture agency and a water regulator would be a template for other states and for Internet of Water hubs.</p></div>
+  </div>
+  <p class="note" style="margin-top:14px">Compiled from search summaries of CDFA, Water Board and press sources. The CDFA and Water Board websites could not be opened directly for this atlas, so check the exact recommendation wording in the final report.</p>
+</div></section>
+
+<section class="band" id="metrics"><div class="wrap">
+  <h2>Success means more states connected, more sites findable, and tribal data shared on tribal terms</h2>
+  <p>Each row gives a baseline from a public source and a 2030 target. The targets are this atlas's proposal, set to match the coalition's goal of an Internet of Water by 2030. Two baselines don't exist yet, so measuring them is the first task.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Measure</th><th>Principle</th><th>Baseline</th><th>Proposed 2030 target</th><th>Source</th></tr></thead>
+    <tbody id="met"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band sea2" id="costs"><div class="wrap">
+  <h2>Every dollar spent on public water data returns about four, but the range is wide</h2>
+  <div class="split">
+    <div>
+      <p>The Nicholas Institute reviewed 21 studies of public water quantity data and found a median benefit-cost ratio of about 4 : 1. The spread comes from attribution. In a USGS reservoir redesign case, crediting 23 streamgages with the whole $900M saved gives $40 per dollar. If the gages are one of 50 equal inputs, the same case gives $0.80.</p>
+      <p>Few studies use sound economic methods, and none valued water quality data. Use the median for planning, and keep the range in view.</p>
+      <p class="note">Log scale. Each dot is a published estimate; the dashed line is break-even.</p>
+    </div>
+    <div class="fig" id="bcrfig"><svg id="bcr" role="img" aria-label="Benefit-cost ratios of water data on a log scale, from 0.8 to 40"></svg></div>
+  </div>
+
+  <h3 style="margin:34px 0 10px;font-size:24px">Who pays and who gains</h3>
+  <p>Modernization is a shared cost with uneven benefits. Choose a group to see what it puts in, what it gets back, the evidence, and the condition that has to hold for the benefit to arrive.</p>
+  <div class="who" id="who" role="group" aria-label="Stakeholder groups"></div>
+  <div class="card" id="card" aria-live="polite"></div>
+
+  <h3 style="margin:40px 0 10px;font-size:24px">Rough out a modernization program</h3>
+  <div class="calc">
+    <div>
+      <p>Unit costs are USGS streamgage figures from 2017. The benefit range applies the published ratios to your present-value cost, which is the same method the reviewed studies use. This is a screening estimate for budgets, not a valuation.</p>
+      <form class="form" id="f">
+        <label for="n">Monitoring sites added<input id="n" type="number" min="0" step="1" value="100"></label>
+        <label for="cap">Install cost per site ($)<input id="cap" type="number" min="0" step="500" value="32500"></label>
+        <label for="om">Annual upkeep per site ($)<input id="om" type="number" min="0" step="250" value="18850"></label>
+        <label for="plat">Data hub and staff per year ($)<input id="plat" type="number" min="0" step="10000" value="400000"></label>
+        <label for="yrs">Years<input id="yrs" type="number" min="1" max="50" value="20"></label>
+        <label for="dr">Discount rate (%)<input id="dr" type="number" min="0" max="15" step="0.5" value="3"></label>
+        <label for="sc" style="grid-column:1/-1">Ratio to highlight<select id="sc"></select></label>
+        <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="reset">Reset</button><button class="btn" type="button" id="copy">Copy summary</button></div>
+      </form>
+      <p class="note" style="margin-top:8px">The hub and staff figure is a sample value; replace it with your own.</p>
+    </div>
+    <div class="res">
+      <div class="note">Present-value cost</div>
+      <div class="big" id="pv">$0</div>
+      <div class="note" style="margin-top:12px">Implied benefits at each published ratio</div>
+      <div class="bars" id="bars"></div>
+      <p class="note" id="out" style="margin-top:12px"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="next"><div class="wrap split">
+  <div>
+    <h2>Five moves would close most of the gap by 2030</h2>
+    <p>Each move maps to a metric above, so progress can be reported every year.</p>
+  </div>
+  <ol class="steps">
+    <li><b>Reauthorize and fund the federal pilot.</b> The §10361 authorization ran through FY2026. Renew it at $15M a year or more, and tie grants to Geoconnex identifiers and published metadata.</li>
+    <li><b>Give the western water rights exchange a successor.</b> The Western States Water Council is archiving WaDE and WestDAAT. Eighteen states need a maintained way to share rights and use data across state lines.</li>
+    <li><b>Fund tribal data governance first, not last.</b> Pay for tribal data stewards and tribal-controlled hubs under CARE, with tiered access written into agreements before any data are federated.</li>
+    <li><b>Restore the streamgage match.</b> Bring the USGS federal share back toward 50% and bring all Federal Priority Streamgages online, so local partners stop dropping sites.</li>
+    <li><b>Measure time to answer.</b> Run a yearly survey of agencies, utilities and tribes on how long a routine cross-agency water question takes. It is the measure decision makers feel most.</li>
+  </ol>
+</div></section>
+
+<section class="band sea2" id="sources"><div class="wrap">
+  <h2>Sources and limits</h2>
+  <p>Figures are as published; record counts grow and partner lists change. Map entries reflect sources found for this atlas, so a blank state means no record was found here, not that the state lacks good data. Targets and the sample hub cost are proposals, not reported values.</p>
+  <ol class="src" id="src"></ol>
+  <details><summary>Add your own state entries</summary>
+    <p class="note">Paste rows as <code>ST,law|iow|wade,Note</code>, one per line, for example <code>CO,iow,Colorado hub pilot under way</code>. They are added to the map in this browser only.</p>
+    <textarea id="paste" rows="4" style="width:100%;font:15px Overpass,sans-serif;padding:8px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink)"></textarea>
+    <button class="btn" type="button" id="apply" style="margin-top:8px">Add to map</button>
+  </details>
+</div></section>
+<footer class="band"><div class="wrap">Plate VIII of the <a href="../index.html">California Open Water Data Atlas</a>: a national view built on the Internet of Water principles. Prepared December 2026. Not an official State publication.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pos={AK:[0,0],ME:[11,0],VT:[10,1],NH:[11,1],WA:[1,2],ID:[2,2],MT:[3,2],ND:[4,2],MN:[5,2],IL:[6,2],WI:[7,2],MI:[8,2],NY:[9,2],RI:[10,2],MA:[11,2],OR:[1,3],NV:[2,3],WY:[3,3],SD:[4,3],IA:[5,3],IN:[6,3],OH:[7,3],PA:[8,3],NJ:[9,3],CT:[10,3],CA:[1,4],UT:[2,4],CO:[3,4],NE:[4,4],MO:[5,4],KY:[6,4],WV:[7,4],VA:[8,4],MD:[9,4],DE:[10,4],AZ:[2,5],NM:[3,5],KS:[4,5],AR:[5,5],TN:[6,5],NC:[7,5],SC:[8,5],DC:[9,5],OK:[4,6],LA:[5,6],MS:[6,6],AL:[7,6],GA:[8,6],HI:[0,7],TX:[4,7],FL:[9,7]};
+const names={AK:'Alaska',AZ:'Arizona',CA:'California',CO:'Colorado',ID:'Idaho',KS:'Kansas',MT:'Montana',NE:'Nebraska',NV:'Nevada',NM:'New Mexico',ND:'North Dakota',OK:'Oklahoma',OR:'Oregon',SD:'South Dakota',TX:'Texas',UT:'Utah',WA:'Washington',WY:'Wyoming',NC:'North Carolina'};
+const wade=['AK','AZ','CA','CO','ID','KS','MT','NE','NV','NM','ND','OK','OR','SD','TX','UT','WA','WY'];
+const D={};
+const add=(st,k,note)=>{D[st]=D[st]||{law:0,iow:0,wade:0,notes:[]};D[st][k]=1;if(note)D[st].notes.push(note)};
+add('CA','law','AB 1755, the Open and Transparent Water Data Act (2016): the first state law to require integrated water data on one platform, federated across DWR, the State Water Board and Fish and Wildlife.');
+add('NM','law','Water Data Act (2019, NMSA 72-4B), the second state law. 2024 work: digitizing paper records and publishing agency water data through web APIs.');
+add('OR','law','The most recent state to adopt policy on water data, per River Network\'s state policy tracker.');
+['CA','NM','NC','TX'].forEach(s=>add(s,'iow','Agencies running Internet of Water collaborative projects as of 2022.'));
+add('TX','iow','Texas Water Data Hub: IoW wrote its data management best practices and an interoperability plan. Water Data for Texas has run since 2012.');
+add('CA','iow','Uses tribal government and community science data to track harmful algal blooms.');
+add('CA','law','Farm water quality: a CDFA-led Regulatory Alignment Study with CalEPA and the State Water Board (final June 2026) recommends Agricultural Water Quality Progress Dashboards built on the Water Boards data system. See the California farm data section.');
+wade.forEach(s=>add(s,'wade','Western States Water Council member. Shared rights, allocation and use data through WaDE (2011 onward); WaDE and WestDAAT are now being archived.'));
+let layer='all',sel='CA';
+const score=s=>D[s]?D[s].law+D[s].iow+D[s].wade:0;
+const scales={all:'<i style="background:var(--t0)"></i>0 <i style="background:var(--t1)"></i>1 <i style="background:var(--t2)"></i>2 <i style="background:var(--t3)"></i>3 layers present',law:'<i style="background:var(--mag)"></i>Statewide water data law or policy',iow:'<i style="background:var(--mag)"></i>Internet of Water collaborative project',wade:'<i style="background:var(--mag)"></i>Member of the 18-state western rights data exchange'};
+const counts=()=>({law:Object.values(D).filter(d=>d.law).length,iow:Object.values(D).filter(d=>d.iow).length,wade:Object.values(D).filter(d=>d.wade).length});
+function drawMap(){
+  $('#grid').innerHTML=Object.entries(pos).map(([s,[c,r]])=>{
+    const cls=layer==='all'?'l'+score(s):(D[s]&&D[s][layer]?'on':'off');
+    return `<button class="st ${cls}${s===sel?' sel':''}" style="grid-column:${c+1};grid-row:${r+1}" data-s="${s}" aria-label="${s}, ${score(s)} of 3 layers">${s}</button>`}).join('');
+  const k=counts();
+  $('#scale').innerHTML=scales[layer]+(layer==='all'?'':` &middot; ${k[layer]} states`);
+  const d=D[sel];
+  $('#detail').innerHTML=`<h3>${esc(names[sel]||sel)}</h3>`+(d?`<p class="note" style="margin-bottom:6px">${['law','iow','wade'].filter(x=>d[x]).map(x=>({law:'Water data law',iow:'IoW project',wade:'Western exchange'})[x]).join(' &middot; ')}</p><ul>${d.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:'<p class="note">No public record found for this atlas. Add one below if you know of a hub, law or project.</p>');
+}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.st');if(b){sel=b.dataset.s;drawMap();document.querySelector(`.st[data-s="${sel}"]`).focus()}});
+$('#layers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;layer=b.dataset.k;document.querySelectorAll('#layers button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMap()});
+$('#apply').addEventListener('click',()=>{$('#paste').value.split('\n').forEach(l=>{const[st,k,...n]=l.split(',');const S=(st||'').trim().toUpperCase(),K=(k||'').trim();if(pos[S]&&['law','iow','wade'].includes(K))add(S,K,n.join(',').trim())});drawMap()});
+drawMap();
+
+const AG=[
+ ['2013','Nitrogen Tracking and Reporting Task Force recommends that coalitions report growers\' nitrogen data to Regional Boards in aggregate','CDFA, with the Water Boards'],
+ ['2018','Eastern San Joaquin order (WQ 2018-0002) sets precedential nitrogen reporting for irrigated lands','State Water Board'],
+ ['Nov 2022','Regulatory Alignment Study begins, with Crowe LLP as contractor','CDFA, CalEPA, Water Boards'],
+ ['2023','Order WQ 2023-0081 requires per-field nitrogen applied (A) and removed (R) reporting to Regional Boards','State Water Board'],
+ ['May 2024','Concept paper and public workshops','CDFA, CalEPA'],
+ ['Sep 2025','Draft final report with 18 recommendations; public comment closes in October','CDFA, Crowe'],
+ ['Aug 2025','Central Coast INMP data exported from GeoTracker for the Second Agricultural Expert Panel','State Water Board'],
+ ['Nov 2025','NRDC urges CDFA to improve ILRP data reporting and share data with the Water Boards','Stakeholders'],
+ ['Jun 4, 2026','Final recommendations released; standards unchanged; drew on 29 written submissions and 40+ staff interviews','CDFA, CalEPA, State Water Board'],
+ ['Jun 12, 2026','Second Agricultural Expert Panel final report on whether ILRP nitrogen data show reductions','Expert panel for the State Water Board']];
+AG.sort((a,b)=>({'2013':1,'2018':2,'Nov 2022':3,'2023':4,'May 2024':5,'Aug 2025':6,'Sep 2025':7,'Nov 2025':8,'Jun 4, 2026':9,'Jun 12, 2026':10})[a[0]]-({'2013':1,'2018':2,'Nov 2022':3,'2023':4,'May 2024':5,'Aug 2025':6,'Sep 2025':7,'Nov 2025':8,'Jun 4, 2026':9,'Jun 12, 2026':10})[b[0]]);
+$('#agtl').innerHTML=AG.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="note">${r[2]}</td></tr>`).join('');
+
+const P=[
+ ['Water data are essential infrastructure','Data are needed to plan, manage and steward water so it is efficient, equitable, sustainable and resilient.','Measure: public dollars for monitoring and data, by level of government'],
+ ['Open and FAIR by default','Data produced for the public good should be findable, accessible, interoperable and reusable, for the public or for authorized users.','Measure: share of sites with persistent IDs in Geoconnex'],
+ ['Producers own quality','Those who collect data are responsible for sharing data of known quality, with the metadata needed to use it.','Measure: share of datasets with published metadata and quality codes'],
+ ['Shared standards','Producers adopt common data, metadata and exchange standards so data can be combined without hand work.','Measure: records reachable through standard services such as WQX and OGC APIs'],
+ ['A federated network of hubs','Local, regional and national hubs connect through a backbone, rather than one central database holding everything.','Measure: number of state, tribal and regional hubs linked to the backbone'],
+ ['Tiered access, plus CARE for tribal data','Security and privacy concerns are met through tiered access. Tribal data follow Collective benefit, Authority to control, Responsibility and Ethics.','Measure: tribal data agreements written on tribal terms']];
+$('#pr').innerHTML=P.map(p=>`<div class="pr"><h3>${p[0]}</h3><p>${p[1]}</p><p class="m">${p[2]}</p></div>`).join('');
+
+const N=[
+ ['Duke University, Nicholas Institute','Original Internet of Water project; coalition co-lead; wrote the principles and the value-of-data review','v','Co-lead'],
+ ['Lincoln Institute, Center for Geospatial Solutions','Coalition co-lead; geospatial and technical capacity','v','Co-lead'],
+ ['U.S. Geological Survey','Geoconnex and NLDI collaboration; national streamgage network; co-runs the Water Quality Portal','v','Federal partner'],
+ ['U.S. EPA','Runs the §10361 water data-sharing pilot; co-runs the Water Quality Portal; tribal CWA §106 data guidance','v','Federal partner'],
+ ['Western States Water Council','WaDE water rights exchange for 18 states since 2011, now being archived','p','Regional partner'],
+ ['Water Data Collaborative','Community science hub of the coalition','v','Member'],
+ ['CUAHSI','Major research data hub in the network','v','Hub'],
+ ['State agencies in CA, NM, NC and TX','Collaborative hub projects as of 2022','v','State partners'],
+ ['Tribal nations','Monitoring under CWA §106; data feed state systems such as California\'s algal bloom tracking','g','Gap: few formal links']];
+$('#net').innerHTML=N.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="tag ${r[2]}">${r[3]}</span></td></tr>`).join('');
+
+const M=[
+ ['States with a statewide water data law or policy','Network','3 (CA 2016, NM 2019, OR)','15','River Network; NM Legislature'],
+ ['States with hubs linked to the IoW network','Network','4 with projects (2022)','25','IoW Coalition'],
+ ['Monitoring sites with persistent IDs (Geoconnex)','FAIR','Hundreds of thousands (2025)','All federal and state sites','IoW Geoconnex Explorer'],
+ ['Water quality records in one standard portal','Standards','430M+ from 400+ orgs, 2.7M+ sites','Tribal and community share reported','EPA; USGS'],
+ ['Federal Priority Streamgages operating','Infrastructure','3,470 of 4,760 (73%, FY2020)','100%','CRS R45695'],
+ ['Federal share of USGS cooperative match','Infrastructure','Under 30% (up to 50% allowed)','50%','USGS streamgage coalition letters'],
+ ['Federal data-sharing pilot funding','Infrastructure','$15M/yr authorized, FY22 to FY26','Reauthorized and appropriated','42 U.S.C. §10361'],
+ ['Western cross-state rights data service','Network','WaDE archived, no successor','Maintained successor for 18 states','WSWC'],
+ ['California farm water quality data reported once and shared across agencies','Standards','Fragmented across GeoTracker, CIWQS, CEDEN and CDFA programs','Progress Dashboards live statewide; no duplicate reports','CDFA Regulatory Alignment Study (2026)'],
+ ['Tribal data agreements under CARE','CARE','No national count','Baseline by 2027, then grow','Proposed'],
+ ['Time to answer a cross-agency water question','All','No national count','Halve it from the 2027 baseline','Proposed']];
+$('#met').innerHTML=M.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="note">${r[4]}</td></tr>`).join('');
+
+const R=[[0.8,'Reservoir redesign, gages 1 of 50 inputs'],[1.4,'Flood forecasting, gage share'],[4,'Median of 21 studies'],[40,'Reservoir redesign, full credit']];
+const s=$('#bcr');
+const drawB=()=>{const W=s.clientWidth,H=s.clientHeight,l=24,r=24,lo=Math.log10(.5),hi=Math.log10(60);const x=v=>l+(Math.log10(v)-lo)/(hi-lo)*(W-l-r);const y0=H-40;const narrow=W<520;
+  const ticks=[0.5,1,2,5,10,20,50].filter((t,i)=>!narrow||i%2===0);
+  let h=ticks.map(t=>`<line x1="${x(t)}" x2="${x(t)}" y1="20" y2="${y0}" stroke="var(--rule)"/><text x="${x(t)}" y="${y0+22}" text-anchor="middle" font-size="14" fill="var(--mute)">${t}:1</text>`).join('');
+  h+=`<line x1="${x(1)}" x2="${x(1)}" y1="20" y2="${y0}" stroke="var(--ink)" stroke-dasharray="4 4"/>`;
+  R.forEach(([v,t],i)=>{const yy=40+i*((y0-70)/3);const right=x(v)<W/2;h+=`<line x1="${x(1)}" x2="${x(v)}" y1="${yy}" y2="${yy}" stroke="${v===4?'var(--mag)':'var(--t2)'}" stroke-width="3"/><circle cx="${x(v)}" cy="${yy}" r="8" fill="${v===4?'var(--mag)':'var(--t2)'}"/><text x="${x(v)+(right?14:-14)}" y="${yy-12}" text-anchor="${right?'start':'end'}" font-size="14" font-weight="800" fill="var(--ink)">${v}:1</text><text x="${x(v)+(right?14:-14)}" y="${yy+18}" text-anchor="${right?'start':'end'}" font-size="13" fill="var(--mute)">${narrow?t.split(',')[0]:t}</text>`});
+  s.innerHTML=h};
+const roB=new ResizeObserver(drawB);roB.observe(s);
+
+const S={
+ 'Tribal nations':{put:['Staff and IT for monitoring and WQX reporting under CWA §106','Time negotiating data agreements','Risk of losing control once data leave tribal systems'],get:['Data that serve tribal priorities, not only federal ones','Monitoring counted in state and federal decisions, as in California\'s algal bloom tracking','Stronger evidence for water rights, settlements and funding requests'],ev:'EPA §106 guidance funds Indigenous Knowledge collection and says shared data do not dictate how a tribe manages its own. Policy research finds federally held tribal drinking water data meet federal needs rather than tribal ones.',cond:'Tiered access and CARE-based agreements in place before federation; tribal-controlled hubs funded directly.'},
+ 'Federal agencies':{put:['Backbone services: NWIS, Water Quality Portal, Geoconnex','Streamgage network, about $114M a year to operate in the USGS flood study','Cooperative match and pilot grants'],get:['Flood forecasts worth about $766M a year (2002 NWS estimate)','Less duplicate collection across agencies','National assessments without one-off data pulls'],ev:'USGS weighed flood-related benefits of gage data against the network\'s annual cost. The NWS valued long-range forecasting at $766M a year, $523M of it in hydropower, irrigation and other uses.',cond:'Stable appropriations and standards that states and tribes can adopt cheaply.'},
+ 'State and local government':{put:['Digitizing paper records, as New Mexico is doing','Platform, metadata and data stewards','Local match for USGS gages'],get:['Faster answers for drought, groundwater and permitting','One platform across departments, as AB 1755 required','Leverage for federal pilot grants'],ev:'California (2016) and New Mexico (2019) wrote integrated water data into law; Texas runs a water data hub with IoW support.',cond:'A named lead agency, a legal mandate or MOU, and multi-year staff funding.'},
+ 'The public and communities':{put:['A share of taxes and rates','Community science volunteers\' time'],get:['Earlier flood warnings','Drinking water and recreation alerts such as algal blooms','The ability to check agencies\' claims'],ev:'The Water Data Collaborative brings community science into the network; California uses community data for algal bloom tracking.',cond:'Plain-language tools and data in the places people already look.'},
+ 'Decision makers':{put:['Political exposure when data are public','Time to set governance and standards'],get:['Shared facts that shorten disputes','Accountability for spending, tracked against targets','Faster time to decision in drought and flood'],ev:'Congress made the IoW principles the guide for federal data sharing (2021, reaffirmed 2024). Time to answer has no national baseline yet.',cond:'A yearly scorecard of the measures in this atlas, reported in public.'},
+ 'Private sector':{put:['Reporting and metering costs','Concern over proprietary or security-sensitive data'],get:['Reservoir and hydropower optimization','Better risk pricing for insurers and lenders','Lower cost to find and clean data for engineering and agriculture'],ev:'Of the NWS\'s $766M a year in forecast benefits, $523M went to hydropower, irrigation and other water uses. SNOTEL sensors cost $25k to $35k plus $3k a year to run.',cond:'Tiered access for sensitive data, and stable, standard APIs that firms can build on.'},
+ 'Growers and ag coalitions':{put:['Annual nitrogen applied and removed by field, INMPs and enrollment through GeoTracker','Coalition fees and staff to aggregate and submit','Similar data sent again to food safety and other programs'],get:['Fewer duplicate reports if the Regulatory Alignment recommendations are carried out','Aggregate dashboards that show progress without exposing farm records','Clearer evidence when orders are revisited'],ev:'The CDFA-led study found fragmented, non-standard reporting across GeoTracker, CIWQS and CEDEN and issued 18 recommendations in June 2026. ILRP covers 29,000+ operations on 6M+ acres.',cond:'Field-level records stay restricted, the pilot is funded, and a report sent to one agency counts for the others.'},
+ 'Researchers and NGOs':{put:['Effort to publish metadata and use standards'],get:['430M+ water quality records from 2.7M+ sites in one portal','Less time cleaning data and more time on analysis'],ev:'The Water Quality Portal is the largest standardized water quality data set in the U.S. (USGS).',cond:'Credit and citation for data contributors, and persistent identifiers.'}};
+const keys=Object.keys(S);let who=keys[0];
+const drawW=()=>{$('#who').innerHTML=keys.map(k=>`<button class="btn" aria-pressed="${k===who}" data-k="${k}">${k}</button>`).join('');const c=S[who];
+  $('#card').innerHTML=`<h3>${who}</h3><div><h4>What they put in</h4><ul>${c.put.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>What they get back</h4><ul>${c.get.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>Evidence</h4><p style="font-size:15px;margin:0">${c.ev}</p></div><div><h4>Condition for the benefit to arrive</h4><p style="font-size:15px;margin:0">${c.cond}</p></div>`};
+$('#who').addEventListener('click',e=>{const b=e.target.closest('button');if(b){who=b.dataset.k;drawW()}});
+drawW();
+
+$('#sc').innerHTML=R.map((r,i)=>`<option value="${i}"${i===2?' selected':''}>${r[0]}:1, ${r[1]}</option>`).join('');
+const ids=['n','cap','om','plat','yrs','dr','sc'];const defs={};ids.forEach(i=>defs[i]=$('#'+i).value);
+try{const sv=JSON.parse(localStorage.getItem('nwda-calc')||'{}');ids.forEach(i=>{if(sv[i]!=null)$('#'+i).value=sv[i]})}catch(e){}
+const usd=v=>v>=1e9?'$'+(v/1e9).toFixed(2)+'B':v>=1e6?'$'+(v/1e6).toFixed(1)+'M':'$'+Math.round(v).toLocaleString();
+let summary='';
+const calc=()=>{const g=i=>Math.max(0,+$('#'+i).value||0);const n=g('n'),yrs=Math.max(1,g('yrs')),d=g('dr')/100;
+  let pv=n*g('cap');for(let t=1;t<=yrs;t++)pv+=(n*g('om')+g('plat'))/((1+d)**t);
+  const hi=+$('#sc').value;$('#pv').textContent=usd(pv);
+  const mx=pv*R[3][0];
+  $('#bars').innerHTML=R.map((r,i)=>`<div class="bar${i===hi?' hl':''}"><span>${r[0]}:1</span><div class="tr"><div class="fl" style="width:${Math.max(.5,pv*r[0]/mx*100)}%"></div></div><b>${usd(pv*r[0])}</b></div>`).join('');
+  const net=pv*R[hi][0]-pv;
+  summary=`${n} sites over ${yrs} years at ${g('dr')}%: present-value cost ${usd(pv)}. At ${R[hi][0]}:1 (${R[hi][1]}), implied benefits ${usd(pv*R[hi][0])}, net ${net<0?'-':''}${usd(Math.abs(net))}.`;
+  $('#out').textContent=summary;
+  try{const o={};ids.forEach(i=>o[i]=$('#'+i).value);localStorage.setItem('nwda-calc',JSON.stringify(o))}catch(e){}};
+$('#f').addEventListener('input',calc);$('#f').addEventListener('submit',e=>e.preventDefault());
+$('#reset').addEventListener('click',()=>{ids.forEach(i=>$('#'+i).value=defs[i]);calc()});
+$('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(summary);e.target.textContent='Copied'}catch(x){e.target.textContent='Copy blocked'}setTimeout(()=>e.target.textContent='Copy summary',1600)});
+calc();
+
+const SRC=[
+ ['Aspen Institute & Nicholas Institute, Internet of Water: Sharing and Integrating Water Data for Sustainability (2017)','https://www.aspeninstitute.org/publications/internet-of-water/'],
+ ['Internet of Water Principles (revised 2021)','https://internetofwater.org/internet-of-water-principles/'],
+ ['Internet of Water Coalition announcement and governance','https://internetofwater.org/blog/the-internet-of-water-coalition'],
+ ['Gardner, Doyle & Patterson, Estimating the Value of Public Water Data, Nicholas Institute WP 17-05 (2017)','https://nicholasinstitute.duke.edu/content/estimating-value-public-water-data'],
+ ['IoW data story: stream gage data improves flood management (reservoir and flood ratios, gage costs)','https://internetofwater.org/blog/data-stories/stream-gage-data-improves-flood-management'],
+ ['USGS, flood management benefits of streamgage data','https://water.usgs.gov/osw/pubs/Flood_Management_benefits_complete.pdf'],
+ ['NWS, AHPS benefits (2002 forecast valuation)','https://www.weather.gov/media/water/AHPS_Benefits.pdf'],
+ ['NRCS, Snow Survey and Water Supply Forecasting program costs','https://www.nrcs.usda.gov/sites/default/files/2022-11/MeasureofSnowSummary_0.pdf'],
+ ['EPA, Water Quality Data Download (Water Quality Portal record counts)','https://epa.gov/waterdata/water-quality-data-download'],
+ ['USGS, Water quality data for national-scale aquatic research: the Water Quality Portal','https://pubs.usgs.gov/publication/70181999'],
+ ['42 U.S.C. §10361, water data sharing pilot program','https://www.law.cornell.edu/uscode/text/42/10361'],
+ ['CRS R45695, USGS streamgaging network','https://sgp.fas.org/crs/misc/R45695.pdf'],
+ ['Streamgage coalition FY2025 appropriations letter','https://www.amwa.net/system/files/linked-files/USGS%20Streamgage%20Letter%20FY2025_House%20Approps_022324.pdf'],
+ ['California DWR, AB 1755 Open and Transparent Water Data Act','https://water.ca.gov/ab1755'],
+ ['New Mexico Legislature, Water Data Act update (Aug 2024)','https://nmlegis.gov/handouts/STTC%20082824%20Item%207%20Water%20Data%20Act%20Update.pdf'],
+ ['River Network, State Action on Open Water Data','https://www.rivernetwork.org/state-policy-hub/water-data-access-and-availability/'],
+ ['Western States Water Council, WaDE program and current status','https://westernstateswater.org/wade/'],
+ ['IoW, Geoconnex and the Explorer (2025)','https://internetofwater.org/blog/a-new-way-to-discover-river-data'],
+ ['EPA, Clean Water Act §106 Tribal Guidance','https://www.epa.gov/system/files/documents/2022-12/clean-water-act-section-106-tribal-guidance.pdf'],
+ ['Center for Policy Innovation, Tribal drinking water data','https://www.policyinnovation.org/tribal-drinking-water-data'],
+ ['CDFA and CalEPA Regulatory Alignment Study','https://www.cdfa.ca.gov/RegulatoryAlignment'],
+ ['Regulatory Alignment Study, Recommendations and Implementation Steps (final report, 2026)','https://www.cdfa.ca.gov/RegulatoryAlignment/docs/Regulatory_Alignment_Study-Recommendations_and_Implementation_Steps_FINAL_REPORT.pdf'],
+ ['Office of the Governor, final recommendations announced (June 4, 2026)','https://www.gov.ca.gov/2026/06/04/california-charts-smarter-path-to-support-farmers-and-ranchers-while-maintaining-food-safety-and-clean-water/'],
+ ['Agri-Pulse, California charts regulatory roadmap (18 recommendations)','https://www.agri-pulse.com/articles/24807-california-charts-regulatory-roadmap-to-streamline-water-and-food-safety-reporting'],
+ ['CDFA, Nitrogen Tracking and Reporting Task Force final report (2013)','https://www.cdfa.ca.gov/environmentalstewardship/PDFs/NTRSTFFinalReport122013.pdf'],
+ ['State Water Board Order WQ 2018-0002 (Eastern San Joaquin)','https://www.waterboards.ca.gov/board_decisions/adopted_orders/water_quality/2018/wqo2018_0002_with_data_fig1_2_appendix_a.pdf'],
+ ['State Water Board Order WQ 2023-0081','https://waterboards.ca.gov/board_decisions/adopted_orders/water_quality/2023/wqo2023-0081.pdf'],
+ ['Water Boards, Irrigated Lands Regulatory Program','https://water.waterboards.ca.gov/water_issues/programs/agriculture/'],
+ ['Second Statewide Agricultural Expert Panel, final report (2026)','https://www.waterboards.ca.gov/water_issues/programs/agriculture/docs/2026/final-panel-report-2026.pdf'],
+ ['Central Coast Water Board, grower reporting dashboard guide','https://www.waterboards.ca.gov/centralcoast/water_issues/programs/ilp/docs/dashboard-user-guide.pdf'],
+ ['NRDC comment letter to CDFA (Nov 2025)','https://www.cdfa.ca.gov/Climate/docs/Natural_Resources_Defense_Council_Comment_Letter.pdf'],
+ ['Marin County comments on the Regulatory Alignment Study (Oct 2025)','https://www.marincounty.gov/departments/executive/budget-and-priority-setting/legislative-support-and-advocacy/legislative-letters/oct-15-comments-cdfa-and-calepas-regulatory-alignment-study'],
+ ['Native Nations Institute, CARE and California water data governance','https://nni.arizona.edu/news/data-governance-california-water-data-science-symposium']];
+$('#src').innerHTML=SRC.map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('');
+}
+</script>
+</body>
+</html>
