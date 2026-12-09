@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>National Water Data Atlas · CA Open Water Data Atlas</title>
-<meta name="claude:search" content="A national atlas of open water data in the United States, built on the nine Internet of Water principles. It has a clickable tile map of states by water data law, hub projects and regional data exchange, a California case study of CDFA-led farm water quality reporting into Water Board databases, a success-metrics scorecard, and a cost-benefit section by stakeholder with a calculator. It reads like a survey map with a legend panel, set in sea blue and map-land tones.">
+<meta name="claude:search" content="A national atlas of open water data in the United States, built on the nine Internet of Water principles. It has a clickable tile map of states by water data law, hub projects and regional data exchange, a California case study of CDFA-led farm water quality reporting into Water Board databases, a success-metrics scorecard, a state by data type scoring grid, and a cost-benefit section by stakeholder with a calculator. It reads like a survey map with a legend panel, set in sea blue and map-land tones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -114,15 +114,29 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 .defs dt{font-weight:800;margin-top:10px}
 .defs dd{margin:2px 0 0;font-size:15px}
 details.pr summary{font-size:19px;font-weight:800}
+.rub{padding-left:22px;margin:0 0 12px;display:grid;gap:4px;font-size:15px}
+.gridt{border-collapse:separate;border-spacing:3px;font-size:14px;width:100%;min-width:520px}
+.gridt{table-layout:fixed}
+.gridt tr>:first-child{width:3.4em}
+.gridt tr>:last-child{width:4.2em}
+.gridt th.rh,.gridt td.av{vertical-align:middle}
+.gridt th{border:0;font-size:12px;padding:4px;text-align:center;vertical-align:bottom;line-height:1.2}
+.gridt th.rh{text-align:left;font-size:14px;color:var(--ink);white-space:nowrap}
+.gridt td{border:0;padding:0}
+.gridt button{width:100%;min-height:44px;border:0;border-radius:3px;font:800 16px Overpass,sans-serif;cursor:pointer;color:var(--ink);background:var(--t0)}
+.gridt button.s1{background:var(--t1)}.gridt button.s2{background:var(--t2);color:#fff}.gridt button.s3{background:var(--t3);color:light-dark(#fff,#0d1c24)}.gridt button.s0{background:light-dark(#f1d9c6,#4a2c18)}
+.gridt button.cur{outline:3px solid var(--mag);outline-offset:1px}
+.gridt td.av{text-align:center;font-weight:800;white-space:nowrap;padding:0 6px}
+.gnote{background:var(--panel);border:1.5px solid var(--ink);padding:10px 14px;margin-top:10px;font-size:15px;min-height:3.2em}
 .src li{font-size:14px;margin-bottom:6px;overflow-wrap:anywhere}
 footer{background:var(--ink);color:var(--bg);font-size:14px}
 @media(max-width:860px){.head,.split,.calc{grid-template-columns:minmax(0,1fr)}.plate{grid-template-columns:minmax(0,1fr)}.legend{border-left:0;border-top:1.5px solid var(--ink)}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.cols,.card,.form{grid-template-columns:minmax(0,1fr)}.grid{gap:2px}.mapbox{padding:8px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);text-align:left;color:var(--mute);font-weight:600;flex:none;max-width:45%}.bar{grid-template-columns:7em minmax(0,1fr) 5.5em}}
+@media(max-width:600px){.gridt{min-width:0;border-spacing:2px}.gridt button{font-size:14px}.gridt tr>:first-child{width:2.6em}.gridt tr>:last-child{width:3em}.gridt th{font-size:11px;padding:2px}.cols,.card,.form{grid-template-columns:minmax(0,1fr)}.grid{gap:2px}.mapbox{padding:8px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);text-align:left;color:var(--mute);font-weight:600;flex:none;max-width:45%}.bar{grid-template-columns:7em minmax(0,1fr) 5.5em}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav><div class="wrap"><a href="../index.html">CA atlas</a><b>National Water Data Atlas</b><a href="#map">Map</a><a href="#principles">Principles</a><a href="#network">Network</a><a href="#ag">California farm data</a><a href="#metrics">Metrics</a><a href="#costs">Costs &amp; benefits</a><a href="#next">Next steps</a><a href="#sources">Sources</a></div></nav>
+<nav><div class="wrap"><a href="../index.html">CA atlas</a><b>National Water Data Atlas</b><a href="#map">Map</a><a href="#principles">Principles</a><a href="#network">Network</a><a href="#ag">California farm data</a><a href="#metrics">Metrics</a><a href="#measure">How we measure</a><a href="#costs">Costs &amp; benefits</a><a href="#next">Next steps</a><a href="#sources">Sources</a></div></nav>
 
 <section class="band sea2" id="map"><div class="wrap">
   <div class="head">
@@ -221,6 +235,39 @@ footer{background:var(--ink);color:var(--bg);font-size:14px}
     <thead><tr><th>Measure</th><th>Principle no.</th><th>Baseline</th><th>Proposed 2030 target</th><th>Source</th></tr></thead>
     <tbody id="met"></tbody>
   </table></div>
+</div></section>
+
+<section class="band sea" id="measure"><div class="wrap">
+  <h2>Score each dataset once, then add up by state, region or data type</h2>
+  <p>No single grouping works for every principle. State scores show who is accountable but mix strong and weak data types. Basin scores follow the water but have no owner. Data-type scores show where maturity really differs: streamflow is far ahead of water rights. So the atlas scores datasets, tags each with its producer, data type, state, watershed and tribal lands, and reports the same scores three ways.</p>
+  <div class="cols" style="margin:18px 0 26px">
+    <div class="pr"><h3>By state</h3><p>Accountability, laws and budgets. Best for principles 1 and 9, and as the second view for most others.</p></div>
+    <div class="pr"><h3>By data type</h3><p>Where maturity and standards differ. Best for principles 2, 4, 5, 6 and 8.</p></div>
+    <div class="pr"><h3>By place</h3><p>Watersheds for coverage and federation; census tracts and tribal lands for principle 3, which state averages hide.</p></div>
+  </div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Principle</th><th>Main grouping</th><th>Second grouping</th><th>What to measure</th></tr></thead>
+    <tbody id="hm"></tbody>
+  </table></div>
+
+  <h3 style="margin:34px 0 8px;font-size:24px">The state by data type grid</h3>
+  <div class="split">
+    <div>
+      <p>Each cell is the score of the key datasets of one type in one state, from 0 to 3 on the scale below. Averages appear on the right by state and along the bottom by data type. Select a cell to read its note; select it again to change the score. Scores save in this browser, and Copy CSV exports them.</p>
+      <ol class="rub" start="0" id="rub"></ol>
+      <p class="note">California's row is a draft based on sources in this atlas and is open to correction. Other rows start unscored. Automated checks (Geoconnex registration, a responding API, metadata completeness from portal catalogs) can fill much of the grid without hand scoring.</p>
+    </div>
+    <div>
+      <div class="scroll"><table class="gridt" id="gt"></table></div>
+      <div class="gnote" id="gnote" aria-live="polite"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:end">
+        <label for="addst" style="flex:1 1 10em">Add a state<select id="addst"></select></label>
+        <button class="btn" type="button" id="addbtn">Add row</button>
+        <button class="btn" type="button" id="gcopy">Copy CSV</button>
+        <button class="btn" type="button" id="greset">Reset grid</button>
+      </div>
+    </div>
+  </div>
 </div></section>
 
 <section class="band sea2" id="costs"><div class="wrap">
@@ -472,6 +519,48 @@ const SRC=[
  ['Marin County comments on the Regulatory Alignment Study (Oct 2025)','https://www.marincounty.gov/departments/executive/budget-and-priority-setting/legislative-support-and-advocacy/legislative-letters/oct-15-comments-cdfa-and-calepas-regulatory-alignment-study'],
  ['Wilkinson et al., The FAIR Guiding Principles for scientific data management and stewardship (2016)','https://doi.org/10.1038/sdata.2016.18'],
  ['Native Nations Institute, CARE and California water data governance','https://nni.arizona.edu/news/data-governance-california-water-data-science-symposium']];
+
+const HM=[
+ ['1. Data are essential','State','Watershed (HUC8)','Spending on monitoring per state; monitoring sites per watershed, to find areas with no coverage'],
+ ['2. Modern infrastructure','Data type × state','Producer','Share of datasets with an API, live updates and persistent identifiers'],
+ ['3. Data equity','Census tract, tribal lands','State','Coverage and usable tools in overburdened areas compared with everywhere else'],
+ ['4. FAIR','Data type × state','Producer','Each dataset scored against the findable, accessible, interoperable and reusable definitions'],
+ ['5. Tiered access','Data type','Producer','Whether sensitive types (private wells, grower records, infrastructure, personal or tribal cultural data) reach authorized users rather than being held back'],
+ ['6. Standards','Data type','State','Whether a standard exists for the type, and whether producers use it'],
+ ['7. Producer control','Producer','Hub','Whether hubs pull live from the producer\'s system or hold stale copies'],
+ ['8. Quality and metadata','Dataset, then data type','Producer','Completeness of metadata and quality codes, largely checked automatically'],
+ ['9. Federation','Region or basin','State','Hubs linked to the network, cross-state exchanges, identifiers that resolve across boundaries']];
+$('#hm').innerHTML=HM.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+$('#rub').innerHTML=['Not online, or no public record found','Online, but as documents or files without metadata; or held back entirely','Machine-readable with metadata, but not in a shared standard or without persistent IDs','Shared standard or API, persistent identifiers, tied to a common hydrography, with tiered access where needed'].map(t=>`<li>${t}</li>`).join('');
+const TY=['Surface water','Groundwater','Water quality','Water use','Rights and admin','Farm and discharge reports'];
+const TYs=['Surface','Ground','Quality','Use','Rights','Farm'];
+const CA=[[3,'Streamflow from USGS and state gages is served by APIs and registered in Geoconnex.'],[2,'Groundwater levels are published on the state open data portals with metadata; persistent site IDs are partial.'],[2,'Monitoring data flow through CEDEN and partly into the national Water Quality Portal, but not every program reports in WQX.'],[2,'Water use reports are published as datasets on the state portals, but not in a shared national standard.'],[2,'Water rights records are online; the western cross-state exchange (WaDE) that carried them is being archived.'],[1,'Grower nitrogen and plan reports sit in GeoTracker; field-level records are released only by Public Records Act request, and the Regulatory Alignment Study found no standard format.']];
+const KEY='nwda-grid';
+const fresh=()=>({rows:['CA','NM','OR','TX','NC'],sc:{CA:CA.map(c=>c[0])},notes:{CA:CA.map(c=>c[1])}});
+let G=fresh();
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.rows)G=v}catch(e){}
+let cur=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}};
+const avg=a=>{const v=a.filter(x=>x!=null);return v.length?(v.reduce((m,x)=>m+x,0)/v.length).toFixed(1):'–'};
+const nm=st=>names[st]||st;
+function drawG(){
+  const narrow=$('#gt').clientWidth<640;
+  let h=`<tr><th></th>${(narrow?TYs:TY).map(t=>`<th>${t}</th>`).join('')}<th>By state</th></tr>`;
+  h+=G.rows.map(st=>{const sc=G.sc[st]||[];return `<tr><th class="rh">${esc(st)}</th>${TY.map((t,j)=>{const v=sc[j];return `<td><button data-st="${esc(st)}" data-j="${j}" class="${v==null?'':'s'+v}${cur&&cur[0]===st&&cur[1]===j?' cur':''}" aria-label="${esc(st)} ${t}: ${v==null?'not scored':v}">${v==null?'–':v}</button></td>`}).join('')}<td class="av">${avg(sc)}</td></tr>`}).join('');
+  h+=`<tr><th class="rh">By type</th>${TY.map((t,j)=>`<td class="av">${avg(G.rows.map(st=>(G.sc[st]||[])[j]))}</td>`).join('')}<td></td></tr>`;
+  $('#gt').innerHTML=h;
+  if(cur){const[st,j]=cur;const v=(G.sc[st]||[])[j];const n=(G.notes[st]||[])[j];$('#gnote').innerHTML=`<b>${esc(nm(st))}, ${TY[j]}: ${v==null?'not scored':v}</b><br>${n?esc(n):'No note yet. Select again to set a score.'}`}
+  else $('#gnote').textContent='Select a cell to read its note.';
+  $('#addst').innerHTML=Object.keys(pos).filter(s=>!G.rows.includes(s)).sort().map(s=>`<option value="${s}">${s}</option>`).join('');
+}
+$('#gt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const st=b.dataset.st,j=+b.dataset.j;
+  if(cur&&cur[0]===st&&cur[1]===j){const a=G.sc[st]||(G.sc[st]=Array(6).fill(null));a[j]=a[j]==null?0:a[j]===3?null:a[j]+1;save()}
+  cur=[st,j];drawG();const nb=document.querySelector(`#gt button[data-st="${st}"][data-j="${j}"]`);if(nb)nb.focus()});
+$('#addbtn').addEventListener('click',()=>{const v=$('#addst').value;if(v&&!G.rows.includes(v)){G.rows.push(v);save();drawG()}});
+$('#greset').addEventListener('click',()=>{G=fresh();cur=null;save();drawG()});
+$('#gcopy').addEventListener('click',async e=>{const csv=['state,'+TY.join(',')].concat(G.rows.map(st=>st+','+TY.map((t,j)=>{const v=(G.sc[st]||[])[j];return v==null?'':v}).join(','))).join('\n');try{await navigator.clipboard.writeText(csv);e.target.textContent='Copied'}catch(x){e.target.textContent='Copy blocked'}setTimeout(()=>e.target.textContent='Copy CSV',1600)});
+const roG=new ResizeObserver(()=>drawG());roG.observe($('#gt').parentElement);
+drawG();
 $('#src').innerHTML=SRC.map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('');
 }
 </script>
