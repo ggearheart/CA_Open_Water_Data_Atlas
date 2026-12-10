@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>National Water Data Atlas · CA Open Water Data Atlas</title>
-<meta name="claude:search" content="A national atlas of open water data in the United States, built on the nine Internet of Water principles. It has a clickable tile map of states by water data law, hub projects and regional data exchange, a California case study of CDFA-led farm water quality reporting into Water Board databases, a success-metrics scorecard, a state by data type scoring grid, and a cost-benefit section by stakeholder with a calculator. It reads like a survey map with a legend panel, set in sea blue and map-land tones.">
+<meta name="claude:search" content="A national atlas of open water data in the United States, built on the nine Internet of Water principles. It has a clickable tile map of states by water data law, hub projects and regional data exchange, a California case study of CDFA-led farm water quality reporting into Water Board databases, a success-metrics scorecard, a state by data type scoring grid, a water security chapter adapting EU headline indicators, and a cost-benefit section by stakeholder with a calculator. It reads like a survey map with a legend panel, set in sea blue and map-land tones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -128,6 +128,11 @@ details.pr summary{font-size:19px;font-weight:800}
 .gridt button.cur{outline:3px solid var(--mag);outline-offset:1px}
 .gridt td.av{text-align:center;font-weight:800;white-space:nowrap;padding:0 6px}
 .gnote{background:var(--panel);border:1.5px solid var(--ink);padding:10px 14px;margin-top:10px;font-size:15px;min-height:3.2em}
+.ind{border-top:1.5px solid var(--ink);padding-top:10px;display:flex;flex-direction:column;gap:10px}
+.ind p{font-size:15px;margin:0}
+.ind .m{font-size:14px;color:var(--brown);font-weight:600}
+.ind .kpi{border-top:0;padding-top:0}
+.ind .kpi strong{font-size:clamp(32px,3.6vw,44px);color:var(--t3)}
 .src li{font-size:14px;margin-bottom:6px;overflow-wrap:anywhere}
 footer{background:var(--ink);color:var(--bg);font-size:14px}
 @media(max-width:860px){.head,.split,.calc{grid-template-columns:minmax(0,1fr)}.plate{grid-template-columns:minmax(0,1fr)}.legend{border-left:0;border-top:1.5px solid var(--ink)}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -136,7 +141,7 @@ footer{background:var(--ink);color:var(--bg);font-size:14px}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav><div class="wrap"><a href="../index.html">CA atlas</a><b>National Water Data Atlas</b><a href="#map">Map</a><a href="#principles">Principles</a><a href="#network">Network</a><a href="#ag">California farm data</a><a href="#metrics">Metrics</a><a href="#measure">How we measure</a><a href="#costs">Costs &amp; benefits</a><a href="#next">Next steps</a><a href="#sources">Sources</a></div></nav>
+<nav><div class="wrap"><a href="../index.html">CA atlas</a><b>National Water Data Atlas</b><a href="#map">Map</a><a href="#principles">Principles</a><a href="#network">Network</a><a href="#ag">California farm data</a><a href="#metrics">Metrics</a><a href="#measure">How we measure</a><a href="#security">Water security</a><a href="#costs">Costs &amp; benefits</a><a href="#next">Next steps</a><a href="#sources">Sources</a></div></nav>
 
 <section class="band sea2" id="map"><div class="wrap">
   <div class="head">
@@ -268,6 +273,44 @@ footer{background:var(--ink);color:var(--bg);font-size:14px}
       </div>
     </div>
   </div>
+</div></section>
+
+<section class="band" id="security"><div class="wrap">
+  <h2>Three headline numbers for water security would make the data gaps impossible to ignore</h2>
+  <p>The European Union does not track water security through hundreds of separate metrics. Through the European Environment Agency (EEA) and the Water Framework Directive (WFD), it reports a few headline indicators. Each one draws on many underlying datasets and comes out as one number per river basin. Policy makers get a clear number, and any missing data shows up as a gap in that number. A U.S. version, computed by watershed and season and then rolled up to states, would be one of the strongest levers for water data modernization.</p>
+  <div class="cols" style="margin-top:20px">
+    <div class="ind"><h3>Water scarcity: Water Exploitation Index plus (WEI+)</h3>
+      <div class="kpi"><strong>28%</strong><span>of EU territory faced water scarcity in at least one season in 2023</span></div>
+      <p>Total water consumption as a share of renewable freshwater, by sub-basin and by season. Consumption is what is withdrawn minus what is returned, so nothing is double-counted. Above 20% signals stress; above 40% is severe and unsustainable.</p>
+      <p class="m">U.S. today: USGS's first National Water Availability Assessment (January 2025, water years 2010 to 2020) models supply and use nationwide. It found enough water overall, but not everywhere and not at all times. Measured use, return flows and water rights are the gaps.</p></div>
+    <div class="ind"><h3>Water quality: WFD water body status</h3>
+      <div class="kpi"><strong>37%</strong><span>of EU surface water bodies in good or high ecological status; 29% in good chemical status (2021 data)</span></div>
+      <p>Every river, lake and aquifer is rated high, good, moderate, poor or bad. Under "one out, all out", failing any one biological, chemical or physical test means the water body is not "good", so missing monitoring data blocks a good rating.</p>
+      <p class="m">U.S. today: EPA's ATTAINS compiles states' impaired-waters lists and water quality assessments. States assess with different methods and cover different shares of their waters, so there is no comparable national status.</p></div>
+    <div class="ind"><h3>Economics: cost recovery (WFD Article 9)</h3>
+      <div class="kpi"><strong>$1.2T+</strong><span>U.S. drinking water and wastewater needs over 20 years, from EPA's two needs surveys</span></div>
+      <p>Article 9 requires member states to recover the financial, environmental and resource costs of water services. They report volumes, revenues and costs for drinking water supply, public irrigation and sewerage.</p>
+      <p class="m">U.S. today: no national cost-recovery measure. EPA's surveys estimate needs ($625B for drinking water, $630.1B for wastewater), but utility revenues, costs and affordability are not reported in a shared format.</p></div>
+  </div>
+
+  <h3 style="margin:34px 0 8px;font-size:24px">What feeds each indicator, and where the U.S. data sit</h3>
+  <p>The inputs below are typical of each indicator, not the EEA's official specification. The last column links each input to a data type in the scoring grid above, so a state's grid scores show how ready it is to compute each indicator.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Indicator</th><th>Input group</th><th>Inputs</th><th>U.S. source today</th><th>Grid data type</th></tr></thead>
+    <tbody id="sec"></tbody>
+  </table></div>
+
+  <div class="split" style="margin-top:30px">
+    <div><h3 style="font-size:24px;margin-bottom:8px">Start with scarcity, in one western basin</h3>
+      <p>Of the three, a WEI+-style index is the readiest pilot. The national assessment already models supply and use, so the missing pieces are measured withdrawals, return flows and water rights. Those are exactly what principles 4, 6 and 9 address and what the archived western rights exchange used to carry.</p></div>
+    <ol class="steps">
+      <li><b>Scarcity first.</b> Compute a seasonal consumption-to-supply ratio by watershed in one basin, using USGS models where meters are missing and flagging each modeled input.</li>
+      <li><b>Quality status second.</b> Roll up Water Quality Portal results and ATTAINS decisions by watershed with a one-out, all-out rule, and report "not enough data" as its own class instead of hiding it.</li>
+      <li><b>Cost recovery last.</b> It needs a shared reporting format for utility revenues and costs, which does not yet exist nationally.</li>
+      <li><b>Show the inputs, not only the index.</b> Publish each headline number with the share of its inputs that are measured, modeled or missing. That share is the data modernization metric.</li>
+    </ol>
+  </div>
+  <p class="note" style="margin-top:14px">The outline of these three indicators began from an AI search summary shared for this atlas. EU definitions and figures were checked against EEA, OECD and WFD sources; U.S. figures against USGS and EPA.</p>
 </div></section>
 
 <section class="band sea2" id="costs"><div class="wrap">
@@ -436,6 +479,7 @@ const M=[
  ['Federal data-sharing pilot funding','2','$15M/yr authorized, FY22 to FY26','Reauthorized and appropriated','42 U.S.C. §10361'],
  ['Western cross-state rights data service','9','WaDE archived, no successor','Maintained successor for 18 states','WSWC'],
  ['California farm water quality data reported once and shared across agencies','5, 6','Fragmented across GeoTracker, CIWQS, CEDEN and CDFA programs','Progress Dashboards live statewide; no duplicate reports','CDFA Regulatory Alignment Study (2026)'],
+ ['Water security headline indicators computed by watershed (scarcity, quality status, cost recovery)','1, 2, 9','None; inputs scattered across agencies','Scarcity index piloted in one basin, with share of inputs measured, modeled or missing','EEA model; proposed'],
  ['Tribal data agreements under CARE','3, CARE','No national count','Baseline by 2027, then grow','Proposed'],
  ['Time to answer a cross-agency water question','2','No national count','Halve it from the 2027 baseline','Proposed']];
 $('#met').innerHTML=M.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="note">${r[4]}</td></tr>`).join('');
@@ -518,6 +562,17 @@ const SRC=[
  ['NRDC comment letter to CDFA (Nov 2025)','https://www.cdfa.ca.gov/Climate/docs/Natural_Resources_Defense_Council_Comment_Letter.pdf'],
  ['Marin County comments on the Regulatory Alignment Study (Oct 2025)','https://www.marincounty.gov/departments/executive/budget-and-priority-setting/legislative-support-and-advocacy/legislative-letters/oct-15-comments-cdfa-and-calepas-regulatory-alignment-study'],
  ['Wilkinson et al., The FAIR Guiding Principles for scientific data management and stewardship (2016)','https://doi.org/10.1038/sdata.2016.18'],
+ ['EEA, Water exploitation index plus (WEI+) and water scarcity in 2023','https://www.eea.europa.eu/en/analysis/maps-and-charts/water-exploitation-index-plus'],
+ ['EEA, Europe\'s state of water 2024','https://www.eea.europa.eu/en/analysis/publications/europes-state-of-water-2024'],
+ ['Water Framework Directive 2000/60/EC, Article 9','https://www.legislation.gov.uk/eudr/2000/60/article/9'],
+ ['OECD, Cost recovery for water services under the Water Framework Directive','https://www.oecd.org/en/publications/cost-recovery-for-water-services-under-the-water-framework-directive_e2a363e3-en.html'],
+ ['EEA, WISE WFD 4th cycle economic analysis reporting (draft, 2026)','https://eeadata.github.io/WISE.WFD.Documentation/_downloads/e9081ced66bada4a0a6372e5deda440d/WFD_4rd_cycle_EconomicAnalysis_v20260220.pdf'],
+ ['USGS, National Integrated Water Availability Assessment, water years 2010 to 2020 (2025)','https://pubs.usgs.gov/publication/pp1894A'],
+ ['USGS news release on the national water availability assessment','https://usgs.gov/news/national-news-release/usgs-releases-a-comprehensive-look-water-resources-united-states'],
+ ['EPA, About ATTAINS integrated reports','https://www.epa.gov/waterdata/about-online-attains-integrated-reports'],
+ ['EPA, 7th Drinking Water Infrastructure Needs Survey fact sheet','https://www.epa.gov/system/files/documents/2023-04/Final_DWINSA%20Public%20Factsheet%204.4.23.pdf'],
+ ['EPA, 2022 Clean Watersheds Needs Survey release','https://epa.gov/newsreleases/new-epa-survey-highlights-wastewater-infrastructure-needs-protect-waterbodies'],
+ ['Pew, water system upgrades could require more than $1 trillion','https://www.pew.org/en/research-and-analysis/articles/2024/09/05/water-system-upgrades-could-require-more-than-$1-trillion-over-next-20-years'],
  ['Native Nations Institute, CARE and California water data governance','https://nni.arizona.edu/news/data-governance-california-water-data-science-symposium']];
 
 const HM=[
@@ -561,6 +616,20 @@ $('#greset').addEventListener('click',()=>{G=fresh();cur=null;save();drawG()});
 $('#gcopy').addEventListener('click',async e=>{const csv=['state,'+TY.join(',')].concat(G.rows.map(st=>st+','+TY.map((t,j)=>{const v=(G.sc[st]||[])[j];return v==null?'':v}).join(','))).join('\n');try{await navigator.clipboard.writeText(csv);e.target.textContent='Copied'}catch(x){e.target.textContent='Copy blocked'}setTimeout(()=>e.target.textContent='Copy CSV',1600)});
 const roG=new ResizeObserver(()=>drawG());roG.observe($('#gt').parentElement);
 drawG();
+
+const SEC=[
+ ['WEI+','Supply and hydrology','Precipitation, evapotranspiration, runoff, soil moisture, groundwater recharge, flows across borders','USGS streamgages and national assessment models; NOAA climate data; NRCS snow data','Surface, Groundwater'],
+ ['WEI+','Withdrawals','Public supply, irrigation, industrial self-supply, power plant cooling','USGS water use estimates, mostly modeled; state water use reports; utility billing','Water use'],
+ ['WEI+','Return flows','Treated wastewater discharges; farm and industrial return flows','EPA discharge monitoring reports; little on farm return flows','Water use, Water quality'],
+ ['WEI+','Legal entitlements','Water rights and allocations','State water rights systems; the western exchange (WaDE) is archived','Rights and admin'],
+ ['WFD status','Biology','Invertebrates, fish, aquatic plants, algae','State bioassessment programs; EPA National Aquatic Resource Surveys; Water Quality Portal','Water quality'],
+ ['WFD status','Chemistry and pollutants','Oxygen, temperature, salinity, nitrogen, phosphorus, priority substances such as PFAS, metals and pesticides','Water Quality Portal (WQX); state systems such as CEDEN; farm nitrogen reports','Water quality, Farm and discharge'],
+ ['WFD status','Physical habitat and flow','Dams and barriers, flow regime, channel alteration','National Inventory of Dams; streamgages; regional barrier inventories','Surface'],
+ ['WFD status','Assessment decisions','Whether each water body meets its standards','EPA ATTAINS (state impaired-waters lists and assessments)','Water quality'],
+ ['Cost recovery','Utility finances','Capital and operating costs; revenues by sector','Utility financial reports and rate surveys; no national dataset','Rights and admin'],
+ ['Cost recovery','Environmental and resource costs','Treatment upgrades, cleanup, polluter-pays fees, cost of scarcity','EPA Clean Watersheds Needs Survey; state fee programs','Rights and admin'],
+ ['Cost recovery','Social and economic context','Household income and affordability, economic output per unit of water, drought and flood losses','Census income data; EPA Drinking Water Needs Survey; federal disaster loss records','Rights and admin, Water use']];
+$('#sec').innerHTML=SEC.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="note">${r[4]}</td></tr>`).join('');
 $('#src').innerHTML=SRC.map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('');
 }
 </script>
